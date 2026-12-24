@@ -13,6 +13,8 @@ import QuailsPage from '@/pages/QuailsPage';
 import FeedsPage from '@/pages/FeedsPage';
 import ExpensesPage from '@/pages/ExpensesPage';
 import UsersPage from './pages/UsersPage';
+import OAuthAuthorizePage from '@/pages/OAuthAuthorizePage';
+import McpConnectPage from '@/pages/McpConnectPage';
 
 export default function App() {
   return (
@@ -28,6 +30,7 @@ export default function App() {
               <Route path="/expenses" element={<ExpensesPage />} />
               <Route path="/orders" element={<OrdersPage />} />
               <Route path="/users" element={<UsersPage />} />
+              <Route path="/mcp-connect" element={<McpConnectPage />} />
             </Route>
 
             {/* Unauthenticated / Guest only */}
@@ -37,6 +40,9 @@ export default function App() {
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
               <Route path="/reset-password" element={<ResetPasswordPage />} />
             </Route>
+
+            {/* OAuth Consent Route (for Claude, ChatGPT, Gemini MCP) */}
+            <Route path="/oauth/authorize" element={<OAuthAuthorizePage />} />
 
             {/* Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />

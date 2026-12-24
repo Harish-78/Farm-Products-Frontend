@@ -13,15 +13,29 @@ import {
   Wheat,
   Bird,
   User,
+  Plug,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+
+function getInitials(name?: string | null): string {
+  const parts = (name ?? '').trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  }
+  if (parts.length === 1) {
+    return parts[0][0].toUpperCase();
+  }
+  return 'A';
+}
 
 export function AdminLayout({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth();
   const { t } = useTranslation();
+  const [imgError, setImgError] = useState(false);
 
   // Sidebar collapse + mobile drawer state, powered by Zustand (persisted to localStorage).
   const {
@@ -40,6 +54,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
     { to: '/expenses', label: t('nav.expenses'), icon: Receipt, end: false },
     { to: '/orders', label: t('nav.orders'), icon: ShoppingBag, end: false },
     { to: '/users', label: t('nav.users'), icon: User, end: false },
+    { to: '/mcp-connect', label: 'MCP Connect', icon: Plug, end: false },
   ];
 
   return (
@@ -158,15 +173,16 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
             }`}
           >
             <div className="flex items-center gap-2.5 overflow-hidden">
-              {user?.avatar_url ? (
+              {user?.avatar_url && !imgError ? (
                 <img
                   src={user.avatar_url}
                   alt={user.name}
+                  onError={() => setImgError(true)}
                   className="h-8 w-8 rounded-full border border-border object-cover shrink-0"
                 />
               ) : (
                 <div className="h-8 w-8 rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center font-bold text-xs shrink-0">
-                  {user?.name ? user.name[0].toUpperCase() : 'A'}
+                  {getInitials(user?.name)}
                 </div>
               )}
               {!collapsed && (
