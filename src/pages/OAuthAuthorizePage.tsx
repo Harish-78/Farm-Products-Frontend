@@ -3,10 +3,12 @@ import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { ShieldCheck, Lock, Mail, CheckCircle2, AlertCircle, Loader2, UserCheck } from 'lucide-react';
 
-const API_BASE = (
-  import.meta.env.VITE_API_URL ||
-  (import.meta.env.PROD ? window.location.origin : 'http://localhost:5000')
-).replace(/\/$/, '');
+const rawApiBase = import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_URL || '';
+const API_BASE = rawApiBase
+  ? rawApiBase.replace(/\/api\/?$/, '').replace(/\/$/, '')
+  : import.meta.env.PROD
+    ? window.location.origin
+    : 'http://localhost:5000';
 
 export default function OAuthAuthorizePage() {
   const { user, loading: authLoading } = useAuth();

@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { AdminLayout } from '@/components/AdminLayout';
 import { Copy, Check, Plug, ShieldCheck, Terminal, Sparkles, ExternalLink } from 'lucide-react';
 
-const API_BASE = (
-  import.meta.env.VITE_API_URL ||
-  (import.meta.env.PROD ? window.location.origin : 'http://localhost:5000')
-).replace(/\/$/, '');
+const rawApiBase = import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_URL || '';
+const API_BASE = rawApiBase
+  ? rawApiBase.replace(/\/api\/?$/, '').replace(/\/$/, '')
+  : import.meta.env.PROD
+    ? window.location.origin
+    : 'http://localhost:5000';
 const MCP_URL = `${API_BASE}/mcp`;
 
 function CopyField({ label, value }: { label: string; value: string }) {
