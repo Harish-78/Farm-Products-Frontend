@@ -1,18 +1,8 @@
-import { useState } from "react";
-import { AdminLayout } from "@/components/AdminLayout";
-import {
-  Copy,
-  Check,
-  Plug,
-  ShieldCheck,
-  Terminal,
-  Sparkles,
-  ExternalLink,
-} from "lucide-react";
+import { useState } from 'react';
+import { AdminLayout } from '@/components/AdminLayout';
+import { Copy, Check, Plug, ShieldCheck, Terminal, Sparkles, ExternalLink } from 'lucide-react';
 
-const API_BASE = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
-).replace(/\/$/, "");
+const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
 const MCP_URL = `${API_BASE}/mcp`;
 
 function CopyField({ label, value }: { label: string; value: string }) {
@@ -26,9 +16,7 @@ function CopyField({ label, value }: { label: string; value: string }) {
 
   return (
     <div className="space-y-1">
-      <label className="text-xs font-medium text-muted-foreground">
-        {label}
-      </label>
+      <label className="text-xs font-medium text-muted-foreground">{label}</label>
       <div className="flex items-center gap-2">
         <code className="flex-1 px-3 py-2 rounded-lg bg-muted text-xs font-mono truncate border border-border">
           {value}
@@ -38,12 +26,8 @@ function CopyField({ label, value }: { label: string; value: string }) {
           onClick={handleCopy}
           className="px-3 py-2 rounded-lg border border-border bg-background hover:bg-muted text-xs font-medium flex items-center gap-1.5 shrink-0 transition-colors"
         >
-          {copied ? (
-            <Check className="h-3.5 w-3.5 text-emerald-600" />
-          ) : (
-            <Copy className="h-3.5 w-3.5" />
-          )}
-          {copied ? "Copied" : "Copy"}
+          {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+          {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
     </div>
@@ -55,16 +39,13 @@ export default function McpConnectPage() {
     {
       mcpServers: {
         poongodi: {
-          command: "npx",
-          args: [
-            "tsx",
-            "/Users/achit247/Projects/Poongodi/backend/src/mcp/stdio.ts",
-          ],
+          command: 'npx',
+          args: ['tsx', '/Users/achit247/Projects/Poongodi/backend/src/mcp/stdio.ts'],
         },
       },
     },
     null,
-    2,
+    2
   );
 
   return (
@@ -76,8 +57,7 @@ export default function McpConnectPage() {
             MCP Connect &amp; Settings
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Connect Poongodi Farm Products to Claude, ChatGPT, or Gemini using
-            Streamable HTTP + OAuth 2.1.
+            Connect Poongodi Farm Products to Claude, ChatGPT, or Gemini using Streamable HTTP + OAuth 2.1.
           </p>
         </div>
 
@@ -108,15 +88,9 @@ export default function McpConnectPage() {
               Claude (Web / Desktop)
             </div>
             <ol className="text-xs text-muted-foreground space-y-1.5 list-decimal list-inside">
-              <li>
-                Open <strong>Settings → Connectors</strong>.
-              </li>
-              <li>
-                Click <strong>Add custom connector</strong>.
-              </li>
-              <li>
-                Paste the <strong>MCP Server URL</strong> above.
-              </li>
+              <li>Open <strong>Settings → Connectors</strong>.</li>
+              <li>Click <strong>Add custom connector</strong>.</li>
+              <li>Paste the <strong>MCP Server URL</strong> above.</li>
               <li>Complete the OAuth login &amp; consent prompt.</li>
             </ol>
             <a
@@ -135,16 +109,9 @@ export default function McpConnectPage() {
               ChatGPT
             </div>
             <ol className="text-xs text-muted-foreground space-y-1.5 list-decimal list-inside">
-              <li>
-                Open <strong>Settings → Connectors / Apps</strong>.
-              </li>
-              <li>
-                Enable Developer Mode if required, then <strong>Create</strong>.
-              </li>
-              <li>
-                Enter the <strong>MCP Server URL</strong> and select{" "}
-                <strong>OAuth</strong>.
-              </li>
+              <li>Open <strong>Settings → Connectors / Apps</strong>.</li>
+              <li>Enable Developer Mode if required, then <strong>Create</strong>.</li>
+              <li>Enter the <strong>MCP Server URL</strong> and select <strong>OAuth</strong>.</li>
               <li>Sign in on the Poongodi consent screen.</li>
             </ol>
             <a
@@ -165,9 +132,7 @@ export default function McpConnectPage() {
             <ol className="text-xs text-muted-foreground space-y-1.5 list-decimal list-inside">
               <li>Open your Gemini MCP / Extensions settings.</li>
               <li>Add a new remote Streamable HTTP MCP server.</li>
-              <li>
-                Use the <strong>MCP Server URL</strong> above.
-              </li>
+              <li>Use the <strong>MCP Server URL</strong> above.</li>
               <li>Approve access via the OAuth 2.1 flow.</li>
             </ol>
             <a
