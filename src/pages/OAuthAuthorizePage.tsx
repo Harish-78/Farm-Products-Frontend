@@ -5,7 +5,9 @@ import { ShieldCheck, Lock, Mail, CheckCircle2, AlertCircle, Loader2, UserCheck 
 
 const rawApiBase = import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_URL || '';
 const strippedBase = rawApiBase.replace(/\/api\/?$/, '').replace(/\/$/, '');
-const API_BASE = strippedBase || (import.meta.env.PROD ? window.location.origin : 'http://localhost:5000');
+const API_BASE =
+  strippedBase ||
+  (import.meta.env.PROD ? 'https://farm-products-backend.vercel.app' : 'http://localhost:5000');
 
 export default function OAuthAuthorizePage() {
   const { user, loading: authLoading } = useAuth();

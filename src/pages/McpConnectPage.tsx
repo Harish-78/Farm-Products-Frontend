@@ -4,7 +4,9 @@ import { Copy, Check, Plug, ShieldCheck, Terminal, Sparkles, ExternalLink } from
 
 const rawApiBase = import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_URL || '';
 const strippedBase = rawApiBase.replace(/\/api\/?$/, '').replace(/\/$/, '');
-const API_BASE = strippedBase || (import.meta.env.PROD ? window.location.origin : 'http://localhost:5000');
+const API_BASE =
+  strippedBase ||
+  (import.meta.env.PROD ? 'https://farm-products-backend.vercel.app' : 'http://localhost:5000');
 const MCP_URL = `${API_BASE}/mcp`;
 
 function CopyField({ label, value }: { label: string; value: string }) {
