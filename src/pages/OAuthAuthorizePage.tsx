@@ -1,27 +1,37 @@
-import { useState, type FormEvent } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { useAuth } from '@/context/AuthContext';
-import { ShieldCheck, Lock, Mail, CheckCircle2, AlertCircle, Loader2, UserCheck } from 'lucide-react';
+import { useState, type FormEvent } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
+import {
+  ShieldCheck,
+  Lock,
+  Mail,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  UserCheck,
+} from "lucide-react";
 
-const rawApiBase = import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_URL || '';
-const strippedBase = rawApiBase.replace(/\/api\/?$/, '').replace(/\/$/, '');
+const rawApiBase =
+  import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_URL || "";
+const strippedBase = rawApiBase.replace(/\/api\/?$/, "").replace(/\/$/, "");
 const API_BASE =
   strippedBase ||
-  (import.meta.env.PROD ? 'https://farm-products-backend.vercel.app' : 'http://localhost:5000');
+  (import.meta.env.PROD ? window.location.origin : "http://localhost:5000");
 
 export default function OAuthAuthorizePage() {
   const { user, loading: authLoading } = useAuth();
   const [searchParams] = useSearchParams();
-  const clientId = searchParams.get('client_id') || '';
-  const clientName = searchParams.get('client_name') || 'AI Assistant';
-  const redirectUri = searchParams.get('redirect_uri') || '';
-  const codeChallenge = searchParams.get('code_challenge') || '';
-  const codeChallengeMethod = searchParams.get('code_challenge_method') || 'S256';
-  const state = searchParams.get('state') || '';
-  const scope = searchParams.get('scope') || 'mcp:tools mcp:resources';
+  const clientId = searchParams.get("client_id") || "";
+  const clientName = searchParams.get("client_name") || "AI Assistant";
+  const redirectUri = searchParams.get("redirect_uri") || "";
+  const codeChallenge = searchParams.get("code_challenge") || "";
+  const codeChallengeMethod =
+    searchParams.get("code_challenge_method") || "S256";
+  const state = searchParams.get("state") || "";
+  const scope = searchParams.get("scope") || "mcp:tools mcp:resources";
 
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -32,10 +42,13 @@ export default function OAuthAuthorizePage() {
     setLoading(true);
 
     try {
-      const res = await fetch(`${API_BASE}/oauth/authorize/approve`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
+      const approveUrl = useSession
+        ? `${(import.meta.env.VITE_API_BASE || '/api').replace(/\/$/, '')}/oauth/authorize/approve`
+        : `${API_BASE}/oauth/authorize/approve`;
+      const res = await fetch(approveUrl, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...(useSession ? {} : { email, password }),
           client_id: clientId,
@@ -49,14 +62,14 @@ export default function OAuthAuthorizePage() {
 
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || 'Authorization failed');
+        setError(data.error || "Authorization failed");
         setLoading(false);
         return;
       }
 
       window.location.assign(data.redirectUrl);
     } catch {
-      setError('Network error while authorizing. Please try again.');
+      setError("Network error while authorizing. Please try again.");
       setLoading(false);
     }
   }
@@ -68,23 +81,25 @@ export default function OAuthAuthorizePage() {
 
   async function handleGoogleLogin() {
     try {
-      const res = await fetch(`${API_BASE}/api/auth/google/url`, { credentials: 'include' });
+      const res = await fetch(`${API_BASE}/api/auth/google/url`, {
+        credentials: "include",
+      });
       const data = await res.json();
       if (data.url) {
         window.location.assign(data.url);
       } else {
-        setError('Google login is not configured.');
+        setError("Google login is not configured.");
       }
     } catch {
-      setError('Failed to start Google login.');
+      setError("Failed to start Google login.");
     }
   }
 
   function handleDeny() {
     if (!redirectUri) return;
     const url = new URL(redirectUri);
-    url.searchParams.set('error', 'access_denied');
-    if (state) url.searchParams.set('state', state);
+    url.searchParams.set("error", "access_denied");
+    if (state) url.searchParams.set("state", state);
     window.location.assign(url.toString());
   }
 
@@ -108,16 +123,22 @@ export default function OAuthAuthorizePage() {
         {!isValidRequest ? (
           <div className="flex items-start gap-2.5 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 p-3 text-sm text-red-700 dark:text-red-300">
             <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
-            <span>Invalid OAuth request. Missing required parameters (client_id, redirect_uri, or code_challenge).</span>
+            <span>
+              Invalid OAuth request. Missing required parameters (client_id,
+              redirect_uri, or code_challenge).
+            </span>
           </div>
         ) : (
           <>
             <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2.5">
               <p className="text-sm text-slate-700 dark:text-slate-300">
-                <span className="font-semibold text-slate-900 dark:text-white">{clientName}</span> is requesting access to your Poongodi MCP server:
+                <span className="font-semibold text-slate-900 dark:text-white">
+                  {clientName}
+                </span>{" "}
+                is requesting access to your Poongodi MCP server:
               </p>
               <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
-                {scope.split(' ').map((s) => (
+                {scope.split(" ").map((s) => (
                   <li key={s} className="flex items-center gap-2">
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                     <span className="font-mono">{s}</span>
@@ -183,7 +204,9 @@ export default function OAuthAuthorizePage() {
 
                 <div className="relative flex items-center">
                   <div className="flex-grow border-t border-slate-200 dark:border-slate-800" />
-                  <span className="mx-3 text-[11px] uppercase text-slate-400">or</span>
+                  <span className="mx-3 text-[11px] uppercase text-slate-400">
+                    or
+                  </span>
                   <div className="flex-grow border-t border-slate-200 dark:border-slate-800" />
                 </div>
 
