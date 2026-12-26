@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { AdminLayout } from '@/components/AdminLayout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -9,6 +10,7 @@ import {
   Plus,
   RefreshCw,
   Trash2,
+  Eye,
   Filter,
   Package,
   Tag,
@@ -54,6 +56,7 @@ const PAYMENT_METHODS = [
 type FormErrors = Partial<Record<'category' | 'title' | 'amount' | 'expense_date' | 'payment_method' | 'business_unit', string>>;
 
 export default function ExpensesPage() {
+  const navigate = useNavigate();
   const [expenses, setExpenses] = useState<ExpenseItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -618,6 +621,15 @@ export default function ExpensesPage() {
                           ₹{Number(x.amount).toLocaleString()}
                         </td>
                         <td className="py-4 px-4 sm:px-0 text-right">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => navigate(`/expenses/${x.id}`)}
+                            className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                            title="View Expense"
+                          >
+                            <Eye className="h-4 w-4" />
+                          </Button>
                           <Button
                             variant="ghost"
                             size="icon"

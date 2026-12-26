@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { AdminLayout } from '@/components/AdminLayout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useLivestockStore } from '@/stores/useLivestockStore';
-import { Bird, Plus, RefreshCw, Edit, Check, Trash2, ChevronDown, Loader2 } from 'lucide-react';
+import { Bird, Plus, RefreshCw, Edit, Check, Trash2, ChevronDown, Loader2, Eye } from 'lucide-react';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 function getErrorMessage(err: unknown, fallback: string): string {
@@ -13,6 +14,7 @@ function getErrorMessage(err: unknown, fallback: string): string {
 }
 
 export default function QuailsPage() {
+  const navigate = useNavigate();
   // ---- Zustand store: single source of truth for flock data ----
   const {
     batches,
@@ -500,6 +502,15 @@ export default function QuailsPage() {
                                   }}
                                 >
                                   <Edit className="h-3 w-3" /> Quick Edit
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  onClick={() => navigate(`/quails/${b.id}`)}
+                                  className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                                  title="View Batch"
+                                >
+                                  <Eye className="h-4 w-4" />
                                 </Button>
                                 <Button
                                   size="sm"

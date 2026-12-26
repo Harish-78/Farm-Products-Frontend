@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { AdminLayout } from '@/components/AdminLayout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { apiFetch } from '@/lib/api';
-import { Wheat, Plus, AlertTriangle, Bell, Edit, Check, Trash2, ChevronDown, Loader2 } from 'lucide-react';
+import { Wheat, Plus, AlertTriangle, Bell, Edit, Check, Trash2, ChevronDown, Loader2, Eye } from 'lucide-react';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 interface FeedItem {
@@ -24,6 +25,7 @@ interface FeedItem {
 }
 
 export default function FeedsPage() {
+  const navigate = useNavigate();
   const [feeds, setFeeds] = useState<FeedItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -504,6 +506,15 @@ export default function FeedsPage() {
                                   }}
                                 >
                                   <Edit className="h-3 w-3" /> Update Stock
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  onClick={() => navigate(`/feeds/${f.id}`)}
+                                  className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                                  title="View Feed"
+                                >
+                                  <Eye className="h-4 w-4" />
                                 </Button>
                                 <Button
                                   size="sm"

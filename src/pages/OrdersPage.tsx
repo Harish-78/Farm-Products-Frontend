@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { AdminLayout } from '@/components/AdminLayout';
 import {
   Card,
@@ -18,6 +19,7 @@ import {
   Truck,
   XCircle,
   Trash2,
+  Eye,
   Plus,
   ChevronDown,
 } from 'lucide-react';
@@ -27,6 +29,7 @@ import { toast } from 'sonner';
 import { useOrdersStore } from '@/stores';
 
 export default function OrdersPage() {
+  const navigate = useNavigate();
   const orders = useOrdersStore((s) => s.orders);
   const loading = useOrdersStore((s) => s.loading);
   const search = useOrdersStore((s) => s.search);
@@ -286,6 +289,15 @@ export default function OrdersPage() {
                               </select>
                               <ChevronDown className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                             </div>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => navigate(`/orders/${ord.id}`)}
+                              className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                              title="View Order"
+                            >
+                              <Eye className="h-4 w-4" />
+                            </Button>
                             <Button
                               size="sm"
                               variant="ghost"

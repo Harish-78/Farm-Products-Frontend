@@ -14,6 +14,12 @@ import {
   Bird,
   User,
   Plug,
+  Tag,
+  Package,
+  Building2,
+  LayoutTemplate,
+  Settings,
+  Shield,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -53,6 +59,12 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
     { to: '/feeds', label: t('nav.feeds'), icon: Wheat, end: false },
     { to: '/expenses', label: t('nav.expenses'), icon: Receipt, end: false },
     { to: '/orders', label: t('nav.orders'), icon: ShoppingBag, end: false },
+    { to: '/labels', label: 'Label Designer', icon: Tag, end: false },
+    { to: '/products', label: 'Products', icon: Package, end: false },
+    { to: '/brands', label: 'Brand Settings', icon: Building2, end: false },
+    { to: '/templates', label: 'Templates', icon: LayoutTemplate, end: false },
+    { to: '/settings', label: 'Studio Settings', icon: Settings, end: false },
+    { to: '/admin', label: 'Studio Admin', icon: Shield, end: false },
     { to: '/users', label: t('nav.users'), icon: User, end: false },
     { to: '/mcp-connect', label: 'MCP Connect', icon: Plug, end: false },
   ];
